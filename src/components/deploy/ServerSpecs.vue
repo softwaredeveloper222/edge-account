@@ -19,9 +19,15 @@
             checked ? 'checked' : '',
             disabled ? 'disabled' : ''
           ]"
-          class="radioOption"
+          class="radioOption group"
         >
           <div class="flex flex-col items-center w-full text-sm">
+            <div class="whyDisabled" :class="!disabled ? 'hidden' : ''">
+              <div class="whyDisabled__inner">
+                This size is not available because amet quam porta ridiculus
+                <div class="whyDisabled__notch" />
+              </div>
+            </div>
             <RadioGroupLabel
               as="div"
               class="optionTitle"
@@ -41,7 +47,7 @@
               as="div"
               class="optionSpecs"
             >
-              <span class="font-medium text-gray-900">{{ spec.name }}</span>
+              <!-- <span class="font-medium text-gray-900">{{ spec.name }}</span> -->
               <span class="mt-2">{{ spec.cpu }} vCPU</span>
               <span>{{ spec.ram }}</span>
               <span>{{ spec.ssd }} SSD</span>
@@ -125,6 +131,7 @@ export default {
   }
   .radioOption.disabled {
     @apply cursor-not-allowed opacity-50;
+    @apply hover:opacity-100 transition;
   }
 
   /* option title */
@@ -141,5 +148,20 @@ export default {
   /* option specs */
   .optionSpecs {
     @apply flex flex-col items-center w-full mt-4 text-sm text-gray-500;
+  }
+
+  /* disabled tooltip */
+  .whyDisabled {
+    @apply w-full h-full md:h-auto top-0 left-0 absolute pb-2;
+    @apply transition md:transform md:-translate-y-10 md:group-hover:-translate-y-full;
+  }
+  .whyDisabled__inner {
+    @apply w-full;
+    @apply bg-black text-white rounded-md p-3 leading-snug text-xs z-10 group-hover:opacity-100 opacity-0;
+    @apply flex items-center justify-center text-center px-5 bg-opacity-90;
+  }
+  .whyDisabled__notch {
+    @apply w-4 h-4 bg-black transform rotate-45 absolute bottom-1;
+    @apply hidden md:block;
   }
 </style>
