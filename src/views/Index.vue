@@ -20,7 +20,7 @@
             <ShieldCheckIcon class="w-5 h-5 mr-2"/>
             <span>Setup 2FA</span>
           </router-link>
-          <button class="button button--success" @click="$router.push('/deploy')">
+          <button class="button button--success" @click="$router.push('/servers/deploy')">
             <ServerIcon class="w-5 h-5 mr-2"/>
             <span>Deploy your first server</span>
           </button>
