@@ -29,7 +29,6 @@
             v-for="invoice in invoices"
             :invoice="invoice"
             :key="invoice._key"
-            :usdBalance=usdBalance
           />
         </tbody>
       </table>
@@ -55,7 +54,6 @@ import { mapState } from 'vuex'
 
 export default {
   name: 'BillingInvoiceTable',
-  props: ['usdBalance'],
   components: {
     BillingInvoiceTableItem,
     LoadingTableDataRow,
@@ -115,7 +113,7 @@ export default {
   @apply w-full p-6 bg-white rounded-lg;
 }
 .box h4 {
-  @apply w-full pb-2 mb-4 font-medium;
+  @apply w-full mb-4 font-medium;
 }
 
 .tableHead {
