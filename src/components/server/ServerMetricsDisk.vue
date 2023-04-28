@@ -16,7 +16,7 @@ import { Chart, registerables } from 'chart.js'
 Chart.register(...registerables)
 
 export default {
-  name: 'ServerMetricsMemory',
+  name: 'ServerMetricsDisk',
   props: ['data', 'server'],
   components: {
     LineChart
