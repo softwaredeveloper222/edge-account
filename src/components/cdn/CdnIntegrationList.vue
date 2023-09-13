@@ -42,7 +42,7 @@ import { mapState } from 'vuex'
 const sortFields = [
   { label: 'Name', param: 'name'},
   { label: 'Created', param: 'created'},
-  { label: 'Domain', param: 'data.domain' },
+  { label: 'Domain', param: 'data.config.domain' },
   { label: 'Status', param: 'active'}
 ]
 
@@ -84,7 +84,7 @@ export default {
       return usage
     },
     async updateIntegrations() {
-      const params = { limit: this.limit, page: this.currentPage }
+      const params = { limit: this.limit, page: this.currentPage, service: 'cdn' }
       if (this.sortQuery) params.sort = [this.sortQuery, '-created', 'updated']
 
       const { results, metadata } = await api.integration.getIntegrations(
